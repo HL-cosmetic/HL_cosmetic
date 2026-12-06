@@ -281,7 +281,9 @@
         />
         <select id="categoryFilter" onchange="renderProducts()">
           <option value="all">هەموو جۆرەکان</option>
-          <option value="Skincare">Skincare</option>
+          <option value="چاودێری پێست">چاودێری پێست</option>
+          <option value="شامپۆ">شامپۆ</option>
+          <option value="کرێم">کرێم</option>
         </select>
       </div>
 
@@ -308,7 +310,8 @@
       {
         id: "aveeno-baby",
         name: "Aveeno baby",
-        category: "Skincare",
+        categoryKu: "چاودێری پێست",
+        categoryEn: "Skincare",
         price: 10000,
         descKu: "بەرهەمی چاودێری پێست بە کوالێتی بەرز بۆ نەرمی و پاراستن.",
         descEn: "Gentle skincare product formulated for softness and daily care."
@@ -317,6 +320,13 @@
 
     let currentLang = "ckb";
     let cart = [];
+
+    const CATEGORIES = {
+      all: { ckb: "هەموو جۆرەکان", en: "All Categories" },
+      "چاودێری پێست": { ckb: "چاودێری پێست", en: "Skincare" },
+      "شامپۆ": { ckb: "شامپۆ", en: "Shampoo" },
+      "کرێم": { ckb: "کرێم", en: "Cream" }
+    };
 
     const UI_TEXT = {
       ckb: {
@@ -328,7 +338,6 @@
         heroTitle: "جوانییەکەت لێرە دەست پێدەکات ✨",
         heroDesc: "بەرهەمەکانی جوانکاری ببینە و بە ئاسانی داواکاری بنێرە.",
         searchPlaceholder: "گەڕان بە ناوی بەرهەم...",
-        allCategories: "هەموو جۆرەکان",
         addToCart: "زیادکردن بۆ سەبەتە",
         cartTitle: "سەبەتەی کڕین",
         cartTotalLabel: "کۆی گشتی:",
@@ -347,7 +356,6 @@
         heroTitle: "Your Beauty Journey Starts Here ✨",
         heroDesc: "Browse our beauty and care items and place your order easily.",
         searchPlaceholder: "Search product name...",
-        allCategories: "All Categories",
         addToCart: "Add to Cart",
         cartTitle: "Shopping Cart",
         cartTotalLabel: "Total:",
@@ -361,6 +369,18 @@
 
     function formatIQD(amount) {
       return Number(amount).toLocaleString("en-US") + " IQD";
+    }
+
+    function updateCategoryOptions() {
+      const select = document.getElementById("categoryFilter");
+      const currentVal = select.value;
+      Array.from(select.options).forEach((opt) => {
+        const catObj = CATEGORIES[opt.value];
+        if (catObj) {
+          opt.textContent = currentLang === "ckb" ? catObj.ckb : catObj.en;
+        }
+      });
+      select.value = currentVal;
     }
 
     function toggleLanguage() {
@@ -377,12 +397,12 @@
       document.getElementById("heroTitle").textContent = t.heroTitle;
       document.getElementById("heroDesc").textContent = t.heroDesc;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-      document.getElementById("categoryFilter").options[0].textContent = t.allCategories;
       document.getElementById("cartTitle").textContent = t.cartTitle;
       document.getElementById("cartTotalLabel").textContent = t.cartTotalLabel;
       document.getElementById("checkoutBtn").textContent = t.checkoutBtn;
       document.getElementById("footerText").textContent = t.footerText;
 
+      updateCategoryOptions();
       renderProducts();
       renderCart();
     }
@@ -416,7 +436,7 @@
 
       const filtered = CATALOG_PRODUCTS.filter((item) => {
         const matchesName = item.name.toLowerCase().includes(query);
-        const matchesCat = selectedCat === "all" || item.category === selectedCat;
+        const matchesCat = selectedCat === "all" || item.categoryKu === selectedCat;
         return matchesName && matchesCat;
       });
 
@@ -428,10 +448,11 @@
       grid.innerHTML = filtered
         .map((item) => {
           const desc = currentLang === "ckb" ? item.descKu : item.descEn;
+          const catLabel = currentLang === "ckb" ? item.categoryKu : item.categoryEn;
           return `
             <div class="card">
               <div>
-                <span class="category-tag">${item.category}</span>
+                <span class="category-tag">${catLabel}</span>
                 <div class="product-name">${item.name}</div>
                 <div class="product-desc">${desc}</div>
               </div>
