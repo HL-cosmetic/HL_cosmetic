@@ -161,12 +161,36 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .product-img-box {
+      width: 100%;
+      height: 190px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-fallback {
+      font-size: 2.6rem;
     }
 
     .category-tag {
@@ -313,8 +337,21 @@
         categoryKu: "چاودێری پێست",
         categoryEn: "Skincare",
         price: 10000,
+        image: "aveeno.jpg",
+        icon: "🧴",
         descKu: "بەرهەمی چاودێری پێست بە کوالێتی بەرز بۆ نەرمی و پاراستن.",
         descEn: "Gentle skincare product formulated for softness and daily care."
+      },
+      {
+        id: "dove-shampoo",
+        name: "Dove",
+        categoryKu: "شامپۆ",
+        categoryEn: "Shampoo",
+        price: 10000,
+        image: "dove.jpg",
+        icon: "🫧",
+        descKu: "شامپۆی دۆڤ بۆ خاوکردنەوە و نەرمکردنی قژ.",
+        descEn: "Dove smoothing shampoo for soft, silky, and manageable hair."
       }
     ];
 
@@ -452,6 +489,14 @@
           return `
             <div class="card">
               <div>
+                <div class="product-img-box">
+                  <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  />
+                  <span class="img-fallback" style="display:none;">${item.icon}</span>
+                </div>
                 <span class="category-tag">${catLabel}</span>
                 <div class="product-name">${item.name}</div>
                 <div class="product-desc">${desc}</div>
