@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HL COSMETIC | فرۆشگای جوانکاری</title>
+<style>
+:root{--pink:#c34d78;--pink-dark:#9e315b;--dark:#29232a;--soft:#fff3f7;--line:#eadde3}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffafb;color:var(--dark)}
+header{background:linear-gradient(120deg,#f9dce7,#fff5f8);padding:24px 16px;text-align:center}
+header h1{margin:0;color:var(--pink-dark);letter-spacing:2px;font-size:30px}header p{margin:8px 0 0;color:#674d59}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:white;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--pink);color:white;font-weight:bold;cursor:pointer}
+button:hover,.btn:hover{background:var(--pink-dark)}
+button.secondary{background:#f5e5ec;color:#73364f}button.dark{background:var(--dark)}
+main{max-width:1100px;margin:auto;padding:18px}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin:10px 0 20px}
+.hero h2{color:var(--pink-dark);margin:0 0 8px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dfcbd4;border-radius:9px;font:inherit;background:white}
+.tools input{flex:1;min-width:190px}.tools select{width:auto;min-width:145px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #4a1e3010;display:flex;flex-direction:column}
+.photo{height:180px;background:#fff0f5;display:flex;align-items:center;justify-content:center;color:#b76a88;font-size:52px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}.info{padding:13px;display:flex;flex-direction:column;flex:1}.info h3{margin:0 0 6px}.price{color:#a73561;font-weight:bold;margin:8px 0}
+.small{font-size:12px;color:#806d76;line-height:1.5}.desc{font-size:13px;color:#4f3e46;line-height:1.6;margin:6px 0 12px;flex:1}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.actions button{flex:1}
+section.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin:18px 0}
+h2,h3{color:#8e3156}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:13px;margin:8px 0 5px;color:#624a55}
+.hidden{display:none!important}.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+footer{text-align:center;padding:25px;background:#fff0f5;color:#745a66;margin-top:30px}
+.fib-box{background:#fff3f7;border:1px solid #e6b8cb;border-radius:12px;padding:14px;margin:14px 0}
+.fib-box h4{margin:0 0 6px;color:var(--pink-dark)}
+.cart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-block;background:#f8e3ec;color:#96375e;padding:4px 8px;border-radius:20px;font-size:12px}
+@media(max-width:520px){header h1{font-size:24px}main{padding:12px}.photo{height:155px}}
+</style>
+</head>
+<body>
+<header><h1>HL COSMETIC</h1><p id="tagline">فرۆشگای ئۆنلاین بۆ جوانی و چاودێری</p></header>
+<nav>
+<button onclick="go('shop')" id="navShop">بەرهەمەکان</button>
+<button class="secondary" onclick="go('cart')" id="navCart">سەبەتە <span id="cartCount">0</span></button>
+<button class="secondary" onclick="toggleLang()" id="langBtn">English</button>
+</nav>
+<main>
+<div class="hero"><h2 id="welcome">جوانییەکەت لێرە دەست پێدەکات ✨</h2><p id="welcomeText">بەرهەمەکانی جوانکاری ببینە و بە ئاسانی داواکاری بنێرە.</p><span class="badge">HL COSMETIC</span></div>
+<div id="shop">
+<div class="tools"><input id="search" placeholder="گەڕان بە ناوی بەرهەم..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">هەموو جۆرەکان</option><option>شامپۆ</option><option>کرێم</option><option>ئۆرگان ئۆیل</option><option>پێست</option><option>قژ</option><option>میکاپ</option><option>تر</option></select></div>
+<div class="grid" id="products"></div>
+</div>
+<section id="cart" class="panel hidden">
+<h2 id="cartTitle">سەبەتەی کڕین</h2>
+<div id="cartItems"></div>
+<h3 id="total">کۆی گشتی: 0 دینار</h3>
+<h3 id="buyerTitle">زانیاری کڕیار</h3>
+<div class="formgrid">
+<div><label id="lblName">ناوی تەواو</label><input id="buyer" placeholder="ناوی کڕیار"></div>
+<div><label id="lblPhone">ژمارەی مۆبایل</label><input id="phone" placeholder="07xxxxxxxxx"></div>
+<div><label id="lblAddress">ناونیشانی گەیاندن</label><input id="address" placeholder="شار، گەڕەک، ناونیشان"></div>
+<div><label id="lblPayment">شێوازی پارەدان</label><select id="payment" onchange="toggleFibBox()"><option value="cash">کاش لە کاتی گەیاندن</option><option value="fib">گواستنەوەی FIB</option></select></div>
+</div>
+<div id="fibBox" class="fib-box hidden">
+<h4>زانیاری پارەدان لەگەڵ FIB</h4>
+<p class="small" id="fibDetailsText"></p>
+<p class="small">دوای گواستنەوەی پارەکە بە FIB، کرتە لە «داواکردن لەگەڵ FIB» بکە تا داواکارییەکە لە واتساپ بنێردرێت.</p>
+</div>
+<div class="cart-actions">
+<button onclick="sendOrder('whatsapp')" id="waOrderBtn">ناردنی داواکاری لە واتساپ</button>
+<button class="dark" onclick="sendOrder('fib')" id="fibOrderBtn">داواکردن لەگەڵ FIB</button>
+</div>
+</section>
+</main>
+<footer>HL COSMETIC • فرۆشگای ئۆنلاین</footer>
+<script>
+const WHATSAPP_NUMBER = "9647705404807";
+const FIB_INFO = "07705404807";
+
+// لێرەدا بەرهەمەکانی خۆت دابنێ (image دەتوانێت ناوی وێنە بێت وەک "product1.jpg" یان بەتاڵ "" بهێڵرێت)
+const PRODUCTS = [
+  {
+    id: "p1",
+    name: "سێرۆمی شێدارکەرەوەی پێست",
+    price: 15000,
+    cat: "پێست",
+    desc: "بۆ چی بەکاردێت: شێدارکردنەوەی قووڵی پێستی وشک و پاراستنی نەرمی و درەوشانەوەی پێست بە درێژایی ڕۆژ.",
+    image: ""
+  },
+  {
+    id: "p2",
+    name: "ڕۆنی ئۆرگان ئۆیلی قژ",
+    price: 18000,
+    cat: "ئۆرگان ئۆیل",
+    desc: "بۆ چی بەکاردێت: کەمکردنەوەی وشکی و ئاڵۆزیی قژ و بەخشینی بریقە و نەرمی بە قژە زیانبەرکەوتووەکان.",
+    image: ""
+  }
+];
+
+const $ = id => document.getElementById(id);
+let cart = JSON.parse(localStorage.getItem('hl_cart') || '[]');
+let lang = 'ku';
+
+function persistCart() {
+  localStorage.setItem('hl_cart', JSON.stringify(cart));
+}
+
+function money(n) {
+  return Number(n || 0).toLocaleString('en-US') + (lang === 'ku' ? ' دینار' : ' IQD');
+}
+
+function go(id) {
+  ['shop', 'cart'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+  if (id === 'cart') {
+    renderCart();
+    toggleFibBox();
+  }
+  window.scrollTo(0, 0);
+}
+
+function renderProducts() {
+  const q = $('search').value.toLowerCase().trim();
+  const cat = $('category').value;
+  const list = PRODUCTS.filter(p =>
+    (p.name || '').toLowerCase().includes(q) && (!cat || p.cat === cat)
+  );
+  $('products').innerHTML = list.length
+    ? list.map(p => `
+      <article class="card">
+        <div class="photo">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : '💄'}</div>
+        <div class="info">
+          <h3>${esc(p.name)}</h3>
+          <div class="small">${esc(p.cat || '')}</div>
+          <div class="price">${money(p.price)}</div>
+          <p class="desc">${esc(p.desc || '')}</p>
+          <div class="actions">
+            <button onclick="addCart('${p.id}')">${lang === 'ku' ? 'زیادکردن بۆ سەبەتە' : 'Add to Cart'}</button>
+          </div>
+        </div>
+      </article>
+    `).join('')
+    : `<p>${lang === 'ku' ? 'هیچ بەرهەمێک نەدۆزرایەوە.' : 'No products found.'}</p>`;
+}
+
+function addCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const item = cart.find(x => x.id === id);
+  if (item) item.qty++;
+  else cart.push({ id, qty: 1 });
+  persistCart();
+  updateCount();
+  alert(lang === 'ku' ? 'بەرهەمەکە خرایە سەبەتەوە' : 'Added to cart');
+}
+
+function updateCount() {
+  $('cartCount').textContent = cart.reduce((a, b) => a + b.qty, 0);
+}
+
+function renderCart() {
+  const rows = cart.map(c => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    if (!
