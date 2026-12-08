@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HL COSMETIC | فرۆشگای جوانکاری</title>
+<style>
+:root{--pink:#c34d78;--dark:#29232a;--soft:#fff3f7;--line:#eadde3}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffafb;color:var(--dark)}
+header{background:linear-gradient(120deg,#f9dce7,#fff5f8);padding:24px 16px;text-align:center}
+header h1{margin:0;color:#9e315b;letter-spacing:2px;font-size:30px}header p{margin:8px 0 0;color:#674d59}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:white;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--pink);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#f5e5ec;color:#73364f}button.dark{background:var(--dark)}
+main{max-width:1100px;margin:auto;padding:18px}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin:10px 0 20px}
+.hero h2{color:#9e315b;margin:0 0 8px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dfcbd4;border-radius:9px;font:inherit;background:white}
+.tools input{flex:1;min-width:190px}.tools select{width:auto;min-width:145px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #4a1e3010}
+.photo{height:180px;background:#fff0f5;display:flex;align-items:center;justify-content:center;color:#b76a88;font-size:52px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}.info{padding:13px}.info h3{margin:0 0 7px}.price{color:#a73561;font-weight:bold;margin:8px 0}
+.small{font-size:12px;color:#806d76}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1}
+section.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin:18px 0}
+h2,h3{color:#8e3156}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:13px;margin:8px 0 5px;color:#624a55}
+.hidden{display:none!important}.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+footer{text-align:center;padding:25px;background:#fff0f5;color:#745a66;margin-top:30px}
+.notice{background:#fff8df;border:1px solid #eadca6;padding:12px;border-radius:10px;font-size:13px;line-height:1.7}
+.badge{display:inline-block;background:#f8e3ec;color:#96375e;padding:4px 8px;border-radius:20px;font-size:12px}
+@media(max-width:520px){header h1{font-size:24px}main{padding:12px}.photo{height:155px}}
+</style>
+</head>
+<body>
+<header><h1>HL COSMETIC</h1><p id="tagline">فرۆشگای ئۆنلاین بۆ جوانی و چاودێری</p></header>
+<nav>
+<button onclick="go('shop')">بەرهەمەکان</button>
+<button class="secondary" onclick="go('cart')">سەبەتە <span id="cartCount">0</span></button>
+<button class="secondary" onclick="go('admin')">بەشی بەڕێوەبردن</button>
+<button class="secondary" onclick="toggleLang()" id="langBtn">English</button>
+</nav>
+<main>
+<div class="hero"><h2 id="welcome">جوانییەکەت لێرە دەست پێدەکات ✨</h2><p id="welcomeText">بەرهەمەکانی جوانکاری ببینە و بە ئاسانی داواکاری بنێرە.</p><span class="badge">HL COSMETIC</span></div>
+<div id="shop">
+<div class="tools"><input id="search" placeholder="گەڕان بە ناوی بەرهەم..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">هەموو جۆرەکان</option><option>شامپۆ</option><option>کرێم</option><option>ئۆرگان ئۆیل</option><option>پێست</option><option>قژ</option><option>میکاپ</option><option>تر</option></select></div>
+<div class="grid" id="products"></div>
+</div>
+<section id="cart" class="panel hidden"><h2>سەبەتەی کڕین</h2><div id="cartItems"></div><h3 id="total">کۆی گشتی: 0 دینار</h3><h3>زانیاری کڕیار</h3>
+<div class="formgrid"><div><label>ناوی تەواو</label><input id="buyer" placeholder="ناوی کڕیار"></div><div><label>ژمارەی مۆبایل</label><input id="phone" placeholder="07xxxxxxxxx"></div><div><label>ناونیشانی گەیاندن</label><input id="address" placeholder="شار، گەڕەک، ناونیشان"></div><div><label>شێوازی پارەدان</label><select id="payment"><option>کاش لە کاتی گەیاندن</option><option>گواستنەوەی FIB</option></select></div></div>
+<p class="notice" id="fibNote">ئەگەر گواستنەوەی FIB هەڵبژێریت، زانیاری هەژمارەکەت لە بەشی بەڕێوەبردن دابنێ و پسووڵەی پارەدان بۆ فرۆشیار بنێرە.</p>
+<button onclick="sendOrder()">ناردنی داواکاری لە واتساپ</button></section>
+<section id="admin" class="panel hidden"><h2>بەشی بەڕێوەبردنی HL COSMETIC</h2>
+<p class="small">بەرهەم زیاد بکە، وێنە باربکە، نرخ و زانیاری فرۆشگا بگۆڕە. ئەم بەشە تەنها لەم ئامێر/وێبگەڕەدا هەڵدەگیرێت.</p>
+<div class="notice">تێبینی گرنگ: ئەمە وێبسایتێکی ئامادەی سەرەتاییە. بۆ ئەوەی هەموو کڕیاران لە ئینتەرنێتەوە بیبینن، پێویستە دواتر لەسەر هۆستێک بڵاو بکرێتەوە. پارەدانی ڕاستەوخۆی FIB چالاک نییە؛ پێویستی بە ڕێککەوتنی فەرمی بانكەکە هەیە.</div>
+<h3>زیادکردنی بەرهەمی نوێ</h3>
+<div class="formgrid"><div><label>ناوی بەرهەم</label><input id="pname" placeholder="ناوی بەرهەم"></div><div><label>نرخ بە دینار</label><input id="pprice" type="number" min="0" placeholder="10000"></div><div><label>جۆری بەرهەم</label><select id="pcat"><option>شامپۆ</option><option>کرێم</option><option>ئۆرگان ئۆیل</option><option>پێست</option><option>قژ</option><option>میکاپ</option><option>تر</option></select></div><div><label>وێنەی بەرهەم</label><input id="pimage" type="file" accept="image/*"></div></div>
+<label>کورتە باس</label><textarea id="pdesc" rows="2" placeholder="زانیارییەکی کورت دەربارەی بەرهەم"></textarea><p><button onclick="addProduct()">زیادکردنی بەرهەم</button></p>
+<h3>بەڕێوەبردنی بەرهەمەکان</h3><div id="adminProducts"></div>
+<h3>ڕێکخستنەکانی فرۆشگا</h3><div class="formgrid"><div><label>ژمارەی واتساپ (بە کۆدی وڵات، بێ +)</label><input id="wa" placeholder="9647xxxxxxxxx"></div><div><label>ژمارە/ناوی هەژماری FIB بۆ گواستنەوەی دەستی</label><input id="fib" placeholder="زانیاری هەژمار"></div><div><label>ناوی فرۆشگا</label><input id="storename" value="HL COSMETIC"></div></div><p><button onclick="saveSettings()">پاشەکەوتکردنی ڕێکخستنەکان</button></p>
+</section>
+</main>
+<footer>HL COSMETIC • فرۆشگای ئۆنلاین</footer>
+<script>
+const $=id=>document.getElementById(id);
+let products=JSON.parse(localStorage.getItem('hl_products')||'[]');
+let cart=JSON.parse(localStorage.getItem('hl_cart')||'[]');
+let settings=JSON.parse(localStorage.getItem('hl_settings')||'{}');
+let lang='ku';
+function persist(){localStorage.setItem('hl_products',JSON.stringify(products));localStorage.setItem('hl_cart',JSON.stringify(cart));}
+function money(n){return Number(n||0).toLocaleString('en-US')+' دینار'}
+function go(id){['shop','cart','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='cart')renderCart();if(id==='admin')renderAdmin();window.scrollTo(0,0)}
+function renderProducts(){let q=$('search').value.toLowerCase(),cat=$('category').value;let list=products.filter(p=>(p.name||'').toLowerCase().includes(q)&&(!cat||p.cat===cat));$('products').innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${p.image}" alt="">`:'💄'}</div><div class="info"><h3>${esc(p.name)}</h3><div class="small">${esc(p.cat||'')}</div><div class="price">${money(p.price)}</div><p class="small">${esc(p.desc||'')}</p><div class="actions"><button onclick="addCart('${p.id}')">زیادکردن بۆ سەبەتە</button></div></div></article>`).join(''):'<p>هێشتا هیچ بەرهەمێک زیاد نەکراوە. لە بەشی بەڕێوەبردن بەرهەم زیاد بکە.</p>'}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let c=cart.find(x=>x.id===id);if(c)c.qty++;else cart.push({id,qty:1});persist();updateCount();alert('بەرهەمەکە خرایە سەبەتەوە');}
+function updateCount(){$('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
+function renderCart(){let rows=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`<div class="cartrow"><div><b>${esc(p.name)}</b><div class="small">${money(p.price)} × ${c.qty}</div></div><div><button class="secondary" onclick="qty('${c.id}',-1)">−</button> ${c.qty} <button class="secondary" onclick="qty('${c.id}',1)">+</button> <button class="secondary" onclick="removeCart('${c.id}')">×</button></div></div>`:''}).join('');$('cartItems').innerHTML=rows||'<p>سەبەتەکەت بەتاڵە.</p>';let sum=cart.reduce((a,c)=>{let p=products.find(x=>x.id===c.id);return a+(p?Number(p.price)*c.qty:0)},0);$('total').textContent='کۆی گشتی: '+money(sum)}
+function qty(id,n){let c=cart.find(x=>x.id===id);if(c)c.qty+=n;cart=cart.filter(x=>x.qty>0);persist();updateCount();renderCart()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();updateCount();renderCart()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addProduct(){let name=$('pname').value.trim(),price=Number($('pprice').value);if(!name||!price||price<0){alert('تکایە ناو و نرخ بنووسە');return}let file=$('pimage').files[0];const save=image=>{products.push({id:Date.now().toString(),name,price,cat:$('pcat').value,desc:$('pdesc').value,image});persist();$('pname').value='';$('pprice').value='';$('pdesc').value='';$('pimage').value='';renderProducts();renderAdmin();alert('بەرهەمەکە زیاد کرا')};if(file){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}else save('')}
+function renderAdmin(){$('adminProducts').innerHTML=products.length?products.map(p=>`<div class="cartrow"><span>${esc(p.name)} — ${money(p.price)}</span><button class="secondary" onclick="delProduct('${p.id}')">سڕینەوە</button></div>`).join(''):'<p>بەرهەم نییە.</p>';$('wa').value=settings.wa||'';$('fib').value=settings.fib||'';$('storename').value=settings.name||'HL COSMETIC'}
+function delProduct(id){if(confirm('دڵنیایت لە سڕینەوەی ئەم بەرهەمە؟')){products=products.filter(p=>p.id!==id);cart=cart.filter(c=>c.id!==id);persist();renderProducts();renderAdmin();updateCount()}}
+function saveSettings(){settings={wa:$('wa').value.replace(/\D/g,''),fib:$('fib').value,name:$('storename').value};localStorage.setItem('hl_settings',JSON.stringify(settings));alert('ڕێکخستنەکان پاشەکەوت کران')}
+function sendOrder(){if(!cart.length){alert('سەبەتە بەتاڵە');return}let buyer=$('buyer').value.trim(),phone=$('phone').value.trim(),address=$('address').value.trim();if(!buyer||!phone||!address){alert('تکایە ناو، ژمارە و ناونیشان پڕ بکەرەوە');return}let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`${p.name} × ${c.qty} = ${p.price*c.qty} دینار`:''}).filter(Boolean).join('\n');let total=cart.reduce((a,c)=>a+(Number(products.find(p=>p.id===c.id)?.price||0)*c.qty),0);let pay=$('payment').value;let msg=`داواکاری نوێ - ${settings.name||'HL COSMETIC'}\nناو: ${buyer}\nمۆبایل: ${phone}\nناونیشان: ${address}\nبەرهەمەکان:\n${lines}\nکۆی گشتی: ${total} دینار\nپارەدان: ${pay}\n${pay.includes('FIB')?'زانیاری FIB: '+(settings.fib||'لەگەڵ فرۆشیار پشتڕاست بکرێتەوە'):''}`;if(!settings.wa){alert('سەرەتا ژمارەی واتساپ لە بەشی بەڕێوەبردن دابنێ و پاشەکەوتی بکە');go('admin');return}window.open('https://wa.me/'+settings.wa+'?text='+encodeURIComponent(msg),'_blank')}
+function toggleLang(){lang=lang==='ku'?'en':'ku';document.documentElement.lang=lang;document.documentElement.dir=lang==='ku'?'rtl':'ltr';$('langBtn').textContent=lang==='ku'?'English':'کوردی';$('tagline').textContent=lang==='ku'?'فرۆشگای ئۆنلاین بۆ جوانی و چاودێری':'Online beauty and skincare store';$('welcome').textContent=lang==='ku'?'جوانییەکەت لێرە دەست پێدەکات ✨':'Your beauty starts here ✨';$('welcomeText').textContent=lang==='ku'?'بەرهەمەکانی جوانکاری ببینە و بە ئاسانی داواکاری بنێرە.':'Browse beauty products and place your order easily.'}
+renderProducts();updateCount();
+</script>
+</body></html>
