@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HL COSMETIC | فرۆشگای جوانکاری</title>
+<style>
+:root{--pink:#c34d78;--pink-dark:#9e315b;--dark:#29232a;--soft:#fff3f7;--line:#eadde3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffafb;color:var(--dark)}
+header{background:linear-gradient(120deg,#f9dce7,#fff5f8);padding:24px 16px;text-align:center}
+header h1{margin:0;color:var(--pink-dark);letter-spacing:2px;font-size:30px}
+header p{margin:8px 0 0;color:#674d59}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--pink);color:#fff;font-weight:bold;cursor:pointer}
+button:hover{background:var(--pink-dark)}
+button.secondary{background:#f5e5ec;color:#73364f}
+main{max-width:1100px;margin:auto;padding:18px}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin:10px 0 20px}
+.hero h2{color:var(--pink-dark);margin:0 0 8px}
+.badge{display:inline-block;background:#f8e3ec;color:#96375e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+input,select{width:100%;padding:11px;border:1px solid #dfcbd4;border-radius:9px;font:inherit;background:#fff}
+.tools input{flex:1;min-width:190px}
+.tools select{width:auto;min-width:145px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #4a1e3010;display:flex;flex-direction:column}
+.photo{height:190px;background:linear-gradient(135deg,#ffe6ef,#fff6f9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;border-bottom:1px solid var(--line);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.photo-tag{background:#fff;color:var(--pink-dark);border:1px solid #ecc6d5;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:bold}
+.photo-sub{font-size:12px;color:#755764}
+.info{padding:13px;display:flex;flex-direction:column;flex:1}
+.info h3{margin:0 0 6px;color:#8e3156;font-size:16px}
+.price{color:#a73561;font-weight:bold;margin:8px 0;font-size:15px}
+.small{font-size:12px;color:#806d76;line-height:1.5}
+.desc{font-size:13px;color:#4f3e46;line-height:1.6;margin:6px 0 12px;flex:1}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.actions button{flex:1}
+section.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin:18px 0}
+h2,h3{color:#8e3156}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:13px;margin:8px 0 5px;color:#624a55}
+.hidden{display:none!important}
+.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+.pay-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.pay-card{border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff}
+.pay-card.active{border-color:var(--pink);background:var(--soft)}
+.pay-card b{display:block;color:var(--pink-dark);margin-bottom:4px}
+.pay-card span{font-size:12px;color:#5f4a54;line-height:1.5;display:block}
+.fib-box{background:#fff3f7;border:1px solid #e6b8cb;border-radius:12px;padding:14px;margin:14px 0;font-size:13px;line-height:1.7}
+.fib-num{display:inline-block;background:#fff;border:1px dashed var(--pink);padding:4px 10px;border-radius:8px;font-weight:bold;color:var(--pink-dark);margin:4px 0}
+.cart-actions{margin-top:14px}
+footer{text-align:center;padding:24px;background:#fff0f5;color:#745a66;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>HL COSMETIC</h1>
+  <p id="tagline">فرۆشگای ئۆنلاین بۆ جوانی و چاودێری</p>
+</header>
+
+<nav>
+  <button onclick="go('shop')" id="navShop">بەرهەمەکان</button>
+  <button class="secondary" onclick="go('cart')" id="navCart">سەبەتە <span id="cartCount">0</span></button>
+  <button class="secondary" onclick="toggleLang()" id="langBtn">English</button>
+</nav>
+
+<main>
+  <div class="hero">
+    <h2 id="welcome">جوانییەکەت لێرە دەست پێدەکات ✨</h2>
+    <p id="welcomeText">بەرهەمەکانی جوانکاری ببینە و بە ئاسانی داواکاری بنێرە.</p>
+    <span class="badge">HL COSMETIC</span>
+  </div>
+
+  <div id="shop">
+    <div class="tools">
+      <input id="search" placeholder="گەڕان بە ناوی بەرهەم (بۆ نموونە Aveeno، Dove، شامپۆ، کرێم)..." oninput="renderProducts()">
+      <select id="category" onchange="renderProducts()">
+        <option value="">هەموو جۆرەکان</option>
+        <option value="پێست">پێست</option>
+        <option value="شامپۆ">شامپۆ</option>
+        <option value="قژ">قژ</option>
+        <option value="کرێم">کرێم</option>
+        <option value="میکاپ">میکاپ</option>
+      </select>
+    </div>
+    <div class
